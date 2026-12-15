@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
+import 'app_pictures.dart';
+import 'widgets/category_icon.dart';
 
 class HomeTabScreen extends StatefulWidget {
   const HomeTabScreen({super.key});
@@ -23,48 +25,93 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
   ];
 
   final List<_CategoryItem> _topRowCategories = const [
-    _CategoryItem('On Sale', Icons.shopping_bag, Color(0xFFF48FB1)),
-    _CategoryItem('ទស្សន៍ទាយ', Icons.auto_awesome, Color(0xFF37474F)),
-    _CategoryItem('បង្អួត', Icons.lightbulb, Color(0xFF4FC3F7)),
-    _CategoryItem('ប្រតិទិនខ្មែរ', Icons.calendar_month, Color(0xFFE57373)),
+    _CategoryItem(
+      'On Sale',
+      Icons.shopping_bag_rounded,
+      Color(0xFFF48FB1),
+      'assets/picture_for_app/Icon/shopping-bag.png',
+    ),
+    _CategoryItem(
+      '\u1791\u179f\u17d2\u179f\u1793\u17cd\u1791\u17b6\u1799',
+      Icons.auto_awesome_rounded,
+      Color(0xFF37474F),
+      'assets/picture_for_app/Icon/prediction.png',
+    ),
+    _CategoryItem(
+      '\u1794\u1789\u17d2\u1789\u17b6',
+      Icons.lightbulb_rounded,
+      Color(0xFF4FC3F7),
+      'assets/picture_for_app/Icon/willpower.png',
+    ),
+    _CategoryItem(
+      '\u1794\u17d2\u179a\u178f\u17b7\u1791\u17b7\u1793\u1781\u17d2\u1798\u17c2\u179a',
+      Icons.calendar_month_rounded,
+      Color(0xFFE57373),
+      'assets/picture_for_app/Icon/calendar.png',
+    ),
   ];
 
   final List<_CategoryItem> _bottomRowCategories = const [
-    _CategoryItem('Weekends', Icons.beach_access, Color(0xFF26A69A)),
-    _CategoryItem('goCafe', Icons.coffee, Color(0xFF7E57C2)),
-    _CategoryItem('Dr. Love', Icons.favorite, Color(0xFFEF5350)),
-    _CategoryItem('QuizMe', Icons.help, Color(0xFF42A5F5)),
-    _CategoryItem('Ai Movie', Icons.movie_creation, Color(0xFF8E24AA)),
+    _CategoryItem(
+      'Weekends',
+      Icons.beach_access_rounded,
+      Color(0xFF26A69A),
+      'assets/picture_for_app/Icon/weekend-trip.png',
+    ),
+    _CategoryItem(
+      'goCafe',
+      Icons.local_cafe_rounded,
+      Color(0xFF7E57C2),
+      'assets/picture_for_app/Icon/expresso.png',
+    ),
+    _CategoryItem(
+      'Dr. Love',
+      Icons.favorite_rounded,
+      Color(0xFFEF5350),
+      'assets/picture_for_app/Icon/party.png',
+    ),
+    _CategoryItem(
+      'QuizMe',
+      Icons.quiz_rounded,
+      Color(0xFF42A5F5),
+      'assets/picture_for_app/Icon/quiz.png',
+    ),
+    _CategoryItem(
+      'Ai Movie',
+      Icons.movie_creation_rounded,
+      Color(0xFF8E24AA),
+      'assets/picture_for_app/Icon/movice.png',
+    ),
   ];
 
   final List<_MoodItem> _moods = const [
     _MoodItem(
       'Make me\nlaugh',
-      'assets/images/moods/laugh.png',
+      'assets/picture_for_app/Icon/party.png',
       '😂',
       Color(0xFFFFF8E1),
     ),
     _MoodItem(
       "I'm\nhungry",
-      'assets/images/moods/hungry.png',
+      'assets/picture_for_app/Icon/pizza.png',
       '🍜',
       Color(0xFFFFF3E0),
     ),
     _MoodItem(
       "Let's go\nout",
-      'assets/images/moods/go_out.png',
+      'assets/picture_for_app/Icon/weekend-trip.png',
       '🚗',
       Color(0xFFE8F5E9),
     ),
     _MoodItem(
       'Feeling\nlonely',
-      'assets/images/moods/lonely.png',
+      'assets/picture_for_app/Icon/cafe.png',
       '💖',
       Color(0xFFFCE4EC),
     ),
     _MoodItem(
       "I'm\nbored",
-      'assets/images/moods/bored.png',
+      'assets/picture_for_app/Icon/movice.png',
       '🥱',
       Color(0xFFF3E5F5),
     ),
@@ -73,84 +120,92 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
   final List<_FeedPost> _posts = [
     _FeedPost(
       title:
-          'តើអ្វីទៅជាអត្ថន័យនៃជីវិតពិតប្រាកដ? ហេតុអ្វីបានជាយើងចេះតែចង់សួរខ្លួនឯងនូវសំណួរនេះ?',
+          '\u{178F}\u{17BE}\u{17A2}\u{17D2}\u{179C}\u{17B8}\u{1791}\u{17C5}\u{1787}\u{17B6}\u{17A2}\u{178F}\u{17D2}\u{1790}\u{1793}\u{17D0}\u{1799}\u{1793}\u{17C3}\u{1787}\u{17B8}\u{179C}\u{17B7}\u{178F}\u{1796}\u{17B7}\u{178F}\u{1794}\u{17D2}\u{179A}\u{17B6}\u{1780}\u{178A}? \u{17A0}\u{17C1}\u{178F}\u{17BB}\u{17A2}\u{17D2}\u{179C}\u{17B8}\u{1794}\u{17B6}\u{1793}\u{1787}\u{17B6}\u{1799}\u{17BE}\u{1784}\u{1785}\u{17C1}\u{17C7}\u{178F}\u{17C2}\u{1785}\u{1784}\u{17CB}\u{179F}\u{17BD}\u{179A}\u{1781}\u{17D2}\u{179B}\u{17BD}\u{1793}\u{17AF}\u{1784}\u{1793}\u{17BC}\u{179C}\u{179F}\u{17C6}\u{178E}\u{17BD}\u{179A}\u{1793}\u{17C1}\u{17C7}?',
       author: 'Bong Chlat',
-      subtitle: 'ចំណេះដឹង',
+      subtitle:
+          '\u{1785}\u{17C6}\u{178E}\u{17C1}\u{17C7}\u{178A}\u{17B9}\u{1784}',
       likes: 64,
       comments: 18,
     ),
     _FeedPost(
       title:
-          'តើអ្វីទៅជាអត្ថន័យនៃជីវិតពិតប្រាកដ? ហេតុអ្វីបានជាយើងចេះតែចង់សួរខ្លួនឯងនូវសំណួរនេះ?',
-      author: 'Bong Chlat',
-      subtitle: 'ចំណេះដឹង',
-      likes: 64,
-      comments: 18,
+          '\u{1785}\u{17BB}\u{1784}\u{179F}\u{1794}\u{17D2}\u{178F}\u{17B6}\u{17A0}\u{17CD}\u{1793}\u{17C1}\u{17C7}\u{1791}\u{17C5}\u{17A2}\u{1784}\u{17D2}\u{1782}\u{17BB}\u{1799}\u{179B}\u{17C1}\u{1784}\u{1793}\u{17C5}\u{17A0}\u{17B6}\u{1784}\u{1780}\u{17B6}\u{17A0}\u{17D2}\u{179C}\u{17C1}\u{1798}\u{17B6}\u{178F}\u{17CB}\u{1791}\u{1793}\u{17D2}\u{179B}\u{17C1}\u{178E}\u{17B6}\u{178A}\u{17C2}\u{179A}? \u{179F}\u{17B6}\u{1780}\u{179B}\u{17D2}\u{1794}\u{1784}\u{1780}\u{1793}\u{17D2}\u{179B}\u{17C2}\u{1784}\u{1790}\u{17D2}\u{1798}\u{17B8}\u{17D7}\u{1791}\u{17B6}\u{17C6}\u{1784}\u{1793}\u{17C1}\u{17C7}!',
+      author: 'goCafe PHN',
+      subtitle:
+          '\u{179F}\u{1798}\u{17D2}\u{179A}\u{17B6}\u{1780}\u{1785}\u{17BB}\u{1784}\u{179F}\u{1794}\u{17D2}\u{178F}\u{17B6}\u{17A0}\u{17CD}',
+      likes: 92,
+      comments: 24,
     ),
     _FeedPost(
       title:
-          'តើអ្វីទៅជាអត្ថន័យនៃជីវិតពិតប្រាកដ? ហេតុអ្វីបានជាយើងចេះតែចង់សួរខ្លួនឯងនូវសំណួរនេះ?',
-      author: 'Bong Chlat',
-      subtitle: 'ចំណេះដឹង',
-      likes: 64,
-      comments: 18,
+          '\u{178F}\u{17BE}\u{17A2}\u{17D2}\u{1793}\u{1780}\u{178A}\u{17B9}\u{1784}\u{1791}\u{17C1}\u{1790}\u{17B6}\u{1794}\u{17BB}\u{1782}\u{17D2}\u{1782}\u{179B}\u{17B7}\u{1780}\u{179B}\u{1780}\u{17D2}\u{1781}\u{178E}\u{17C8}\u{179A}\u{1794}\u{179F}\u{17CB}\u{17A2}\u{17D2}\u{1793}\u{1780}\u{178F}\u{17D2}\u{179A}\u{17BC}\u{179C}\u{1793}\u{17B9}\u{1784}\u{1798}\u{17D2}\u{17A0}\u{17BC}\u{1794}\u{1781}\u{17D2}\u{1798}\u{17C2}\u{179A}\u{1794}\u{17D2}\u{179A}\u{1797}\u{17C1}\u{1791}\u{178E}\u{17B6}? \u{1798}\u{1780}\u{179F}\u{17B6}\u{1780} QuizMe \u{1790}\u{17D2}\u{1784}\u{17C3}\u{1793}\u{17C1}\u{17C7}!',
+      author: 'QuizMe Daily',
+      subtitle:
+          '\u{1780}\u{1798}\u{17D2}\u{179F}\u{17B6}\u{1793}\u{17D2}\u{178F}\u{1794}\u{17D2}\u{179A}\u{1785}\u{17B6}\u{17C6}\u{1790}\u{17D2}\u{1784}\u{17C3}',
+      likes: 128,
+      comments: 41,
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: OpsoknasHeader(
-            overlappingCard: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _topRowCategories
-                      .map((item) => _categoryTile(item, size: 46))
-                      .toList(),
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _bottomRowCategories
-                      .map((item) => _categoryTile(item, size: 42))
-                      .toList(),
-                ),
-              ],
+    final baseTheme = Theme.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(fontFamily: 'KhmerOSBattambang'),
+      ),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: OpsoknasHeader(
+              overlappingCard: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: _topRowCategories
+                        .map(
+                          (item) =>
+                              Expanded(child: _categoryTile(item, size: 50)),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: _bottomRowCategories
+                        .map(
+                          (item) =>
+                              Expanded(child: _categoryTile(item, size: 50)),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        SliverToBoxAdapter(child: _buildPromoBanner()),
-        SliverToBoxAdapter(child: _buildMoodSection()),
-        SliverToBoxAdapter(child: _buildFilterChips()),
-        SliverList.builder(
-          itemCount: _posts.length,
-          itemBuilder: (context, index) => _buildFeedCard(index),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: 20)),
-      ],
+          SliverToBoxAdapter(child: _buildPromoBanner()),
+          SliverToBoxAdapter(child: _buildMoodSection()),
+          SliverToBoxAdapter(child: _buildFilterChips()),
+          SliverList.builder(
+            itemCount: _posts.length,
+            itemBuilder: (context, index) => _buildFeedCard(index),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 20)),
+        ],
+      ),
     );
   }
 
   Widget _categoryTile(_CategoryItem item, {required double size}) {
     return SizedBox(
-      width: 64,
+      width: double.infinity,
       child: Column(
         children: [
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: item.color.withOpacity(0.15),
-              border: Border.all(
-                color: item.color.withOpacity(0.45),
-                width: 1.5,
-              ),
-            ),
-            child: Icon(item.icon, color: item.color, size: size * 0.52),
+          CategoryIcon(
+            icon: item.icon,
+            color: item.color,
+            imageAsset: item.imageAsset,
+            size: size,
           ),
           const SizedBox(height: 6),
           Text(
@@ -167,12 +222,14 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
 
   Widget _buildPromoBanner() {
     return Container(
-      margin: const EdgeInsets.fromLTRB(12, 14, 12, 10),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
-          colors: [Color(0xFFE3F2FD), Color(0xFFF3E5F5)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFC7F0F8), Color(0xFFE2F2FF)],
         ),
         border: Border.all(color: const Color(0xFFBBDEFB)),
       ),
@@ -191,7 +248,7 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                     ),
                     SizedBox(width: 6),
                     Text(
-                      'Fix My Opsok',
+                      'Fix My Day',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -232,16 +289,26 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
             ),
           ),
           Container(
-            width: 80,
-            height: 72,
+            width: 88,
+            height: 88,
             decoration: BoxDecoration(
-              color: activeBlue,
-              borderRadius: BorderRadius.circular(14),
+              color: const Color(0xFF83D4E8),
+              borderRadius: BorderRadius.circular(20),
             ),
-            child: const Icon(
-              Icons.card_giftcard,
-              color: Colors.white,
-              size: 42,
+            child: const Stack(
+              alignment: Alignment.center,
+              children: [
+                Icon(Icons.cruelty_free, color: Color(0xFF65BFD8), size: 62),
+                Positioned(
+                  right: 3,
+                  bottom: 5,
+                  child: Icon(
+                    Icons.card_giftcard,
+                    color: Color(0xFFFFB74D),
+                    size: 30,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -251,13 +318,13 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
 
   Widget _buildMoodSection() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
             'How are you feeling today? 🙂',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
           Row(
@@ -279,7 +346,7 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? activeBlue.withOpacity(0.14)
+                          ? activeBlue.withValues(alpha: 0.14)
                           : mood.bgColor,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
@@ -328,17 +395,35 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         scrollDirection: Axis.horizontal,
         itemCount: _filters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final isSelected = _selectedFilterIndex == index;
           return ChoiceChip(
-            label: Text(
-              _filters[index],
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.grey[800],
-              ),
+            label: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (index > 0) ...[
+                  Icon(
+                    [
+                      Icons.local_fire_department_rounded,
+                      Icons.schedule_rounded,
+                      Icons.star_rounded,
+                      Icons.location_on_rounded,
+                    ][index - 1],
+                    size: 14,
+                    color: isSelected ? Colors.white : Colors.grey[800],
+                  ),
+                  const SizedBox(width: 4),
+                ],
+                Text(
+                  _filters[index],
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: isSelected ? Colors.white : Colors.grey[800],
+                  ),
+                ),
+              ],
             ),
             selected: isSelected,
             selectedColor: activeBlue,
@@ -352,31 +437,92 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
 
   Widget _buildFeedCard(int index) {
     final post = _posts[index];
+    final title = Text(
+      post.title,
+      style: const TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        height: 1.4,
+      ),
+    );
+    Widget photo(int imageIndex, {double? width, double? height}) => ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Image.asset(
+        AppPictures.kleanExplore[imageIndex % AppPictures.kleanExplore.length],
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+      ),
+    );
+
+    Widget content;
+    if (index == 0) {
+      content = Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: title),
+          const SizedBox(width: 12),
+          photo(0, width: 96, height: 128),
+        ],
+      );
+    } else if (index == 1) {
+      content = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          title,
+          const SizedBox(height: 10),
+          AspectRatio(aspectRatio: 16 / 9, child: photo(1)),
+        ],
+      );
+    } else {
+      content = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          title,
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(child: AspectRatio(aspectRatio: 1, child: photo(2))),
+              const SizedBox(width: 8),
+              Expanded(child: AspectRatio(aspectRatio: 1, child: photo(3))),
+            ],
+          ),
+        ],
+      );
+    }
+
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFDCE2F3)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF172B2B).withValues(alpha: 0.04),
+            blurRadius: 12,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            post.title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              height: 1.35,
-            ),
-          ),
+          content,
           const SizedBox(height: 12),
+          const Divider(height: 1),
+          const SizedBox(height: 8),
           Row(
             children: [
               const CircleAvatar(
-                radius: 18,
-                backgroundColor: Color(0xFF29B6F6),
-                child: Icon(Icons.person, color: Colors.white, size: 20),
+                radius: 16,
+                backgroundColor: Color(0xFFE1F3FF),
+                child: Icon(
+                  Icons.lightbulb_outline,
+                  color: activeBlue,
+                  size: 19,
+                ),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -385,6 +531,8 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                   children: [
                     Text(
                       post.author,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
@@ -392,24 +540,41 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                     ),
                     Text(
                       post.subtitle,
-                      style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 10.5, color: Colors.grey[600]),
                     ),
                   ],
                 ),
               ),
               IconButton(
                 onPressed: () {},
-                icon: const Icon(Icons.favorite_border, size: 20),
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 24, minHeight: 28),
+                icon: const Icon(Icons.favorite_border, size: 17),
                 tooltip: 'Like',
               ),
-              Text('${post.likes}', style: const TextStyle(fontSize: 11)),
-              const SizedBox(width: 6),
+              Text('${post.likes}', style: const TextStyle(fontSize: 10.5)),
+              const SizedBox(width: 4),
               IconButton(
                 onPressed: () {},
-                icon: const Icon(Icons.chat_bubble_outline, size: 20),
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 24, minHeight: 28),
+                icon: const Icon(Icons.chat_bubble_outline, size: 17),
                 tooltip: 'Comment',
               ),
-              Text('${post.comments}', style: const TextStyle(fontSize: 11)),
+              Text('${post.comments}', style: const TextStyle(fontSize: 10.5)),
+              const SizedBox(width: 4),
+              IconButton(
+                onPressed: () {},
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 24, minHeight: 28),
+                icon: const Icon(Icons.share_outlined, size: 16),
+                tooltip: 'Share',
+              ),
             ],
           ),
         ],
@@ -422,8 +587,9 @@ class _CategoryItem {
   final String label;
   final IconData icon;
   final Color color;
+  final String? imageAsset;
 
-  const _CategoryItem(this.label, this.icon, this.color);
+  const _CategoryItem(this.label, this.icon, this.color, [this.imageAsset]);
 }
 
 class _MoodItem {

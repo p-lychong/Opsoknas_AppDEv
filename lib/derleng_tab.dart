@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
+import 'app_pictures.dart';
+import 'widgets/category_icon.dart';
 
 class DerLengTabScreen extends StatefulWidget {
   const DerLengTabScreen({super.key});
@@ -13,18 +15,63 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
   int _selectedExploreFilter = 0;
 
   final List<_CategoryItem> _topCategories = const [
-    _CategoryItem('Outdoor Pub', Icons.local_bar, Color(0xFFEC407A)),
-    _CategoryItem('Cafe Hopping', Icons.castle, Color(0xFF29B6F6)),
-    _CategoryItem('Skybar', Icons.apartment, Color(0xFFFF7043)),
-    _CategoryItem('Weekends', Icons.beach_access, Color(0xFF66BB6A)),
+    _CategoryItem(
+      'Outdoor Pub',
+      Icons.local_bar_rounded,
+      Color(0xFFEC407A),
+      'assets/picture_for_app/Icon/cocktail.png',
+    ),
+    _CategoryItem(
+      'Cafe Hopping',
+      Icons.local_cafe_rounded,
+      Color(0xFF29B6F6),
+      'assets/picture_for_app/Icon/expresso.png',
+    ),
+    _CategoryItem(
+      'Skybar',
+      Icons.apartment_rounded,
+      Color(0xFFFF7043),
+      'assets/picture_for_app/Icon/party.png',
+    ),
+    _CategoryItem(
+      'Weekends',
+      Icons.beach_access_rounded,
+      Color(0xFF66BB6A),
+      'assets/picture_for_app/Icon/weekend-trip.png',
+    ),
   ];
 
   final List<_CategoryItem> _subCategories = const [
-    _CategoryItem('Private Villa', Icons.villa, Color(0xFF26A69A)),
-    _CategoryItem('បោះតង់ ជ្រើសរើស', Icons.park, Color(0xFF2E7D32)),
-    _CategoryItem('ជិះទូក ស្នាក់នៅ', Icons.directions_boat, Color(0xFF0288D1)),
-    _CategoryItem('ភ្នំស្នួល', Icons.terrain, Color(0xFF5D4037)),
-    _CategoryItem('កោះស្តេច', Icons.landscape, Color(0xFF7E57C2)),
+    _CategoryItem(
+      'Private Villa',
+      Icons.villa_rounded,
+      Color(0xFF26A69A),
+      'assets/picture_for_app/Icon/cafe.png',
+    ),
+    _CategoryItem(
+      '\u1794\u17c4\u17c7\u178f\u1784\u17cb',
+      Icons.nature_people_rounded,
+      Color(0xFF2E7D32),
+      'assets/picture_for_app/Icon/steak.png',
+    ),
+    _CategoryItem(
+      '\u1787\u17b7\u17c7\u1791\u17bc\u1780',
+      Icons.directions_boat_rounded,
+      Color(0xFF0288D1),
+      'assets/picture_for_app/Icon/salmon.png',
+    ),
+    _CategoryItem(
+      '\u1797\u17d2\u1793\u17c6 \u1793\u17b7\u1784\u1796\u17d2\u179a\u17c3',
+      Icons.terrain_rounded,
+      Color(0xFF5D4037),
+      'assets/picture_for_app/Icon/salad.png',
+    ),
+    _CategoryItem(
+      '\u1780\u17c4\u17c7 \u1793\u17b7\u1784\u1786\u17d2\u1793\u17c1\u179a',
+      Icons.beach_access_rounded,
+      Color(0xFF7E57C2),
+      'assets/picture_for_app/Icon/airplane.png',
+    ),
   ];
 
   final List<_AttractionItem> _topAttractions = [
@@ -71,17 +118,48 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
   ];
 
   final List<_GetawayCityItem> _travelGetaways = const [
-    _GetawayCityItem('Kep', '3h 30m', Icons.water, Color(0xFF0288D1)),
-    _GetawayCityItem('Kampot', '3h 15m', Icons.kayaking, Color(0xFF00897B)),
-    _GetawayCityItem('Kirirom', '3h', Icons.forest, Color(0xFF43A047)),
-    _GetawayCityItem('Bokor', '3h 45m', Icons.cloud, Color(0xFFFB8C00)),
+    _GetawayCityItem(
+      'Kep',
+      '2h 30m',
+      Icons.water,
+      Color(0xFF0288D1),
+      'assets/picture_for_app/Derleng/Kep-Cambodia.jpg',
+    ),
+    _GetawayCityItem(
+      'Kampot',
+      '2h 15m',
+      Icons.kayaking,
+      Color(0xFF00897B),
+      'assets/picture_for_app/Derleng/caption.jpg',
+    ),
+    _GetawayCityItem(
+      'Kirirom',
+      '2h 00m',
+      Icons.forest,
+      Color(0xFF43A047),
+      'assets/picture_for_app/Derleng/01c428186c602372b4b9650b1167f84e.jpg',
+    ),
+    _GetawayCityItem(
+      'Bokor',
+      '2h 45m',
+      Icons.cloud,
+      Color(0xFFFB8C00),
+      'assets/picture_for_app/Derleng/f92e05a3b0dea8faa610487f265bd6e9.jpg',
+    ),
     _GetawayCityItem(
       'Koh Rong',
-      '3h 55m',
+      '3h 30m',
       Icons.beach_access,
       Color(0xFF1E88E5),
+      'assets/picture_for_app/Derleng/88f12eeab393a5917252f76c00a1a78e.jpg',
     ),
-    _GetawayCityItem('Mondulkiri', '5h 50m', Icons.pets, Color(0xFFFDD835)),
+    _GetawayCityItem(
+      'Mondulkiri',
+      '5h 30m',
+      Icons.pets,
+      Color(0xFFFDD835),
+      'assets/picture_for_app/Derleng/images (5).jpg',
+    ),
   ];
 
   final List<_WeekendSpotItem> _weekendSpots = [
@@ -118,10 +196,10 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
   ];
 
   final List<String> _exploreFilters = [
-    'ទាំងអស់',
-    'ម្ហូបអាហារ',
-    'កាហ្វេក្តីស្រមៃ',
-    'សកម្មភាពកម្សាន្ត',
+    'All',
+    'Attractions',
+    'Getaways',
+    'Nearby',
   ];
 
   final List<_ExplorePlaceItem> _explorePlaces = [
@@ -201,52 +279,54 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: OpsoknasHeader(
-            overlappingCard: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _topCategories
-                      .map((c) => _categoryTile(c, size: 46))
-                      .toList(),
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _subCategories
-                      .map((c) => _categoryTile(c, size: 40))
-                      .toList(),
-                ),
-              ],
+    final baseTheme = Theme.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(fontFamily: 'KhmerOSBattambang'),
+      ),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: OpsoknasHeader(
+              overlappingCard: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: _topCategories
+                        .map((c) => Expanded(child: _categoryTile(c, size: 50)))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: _subCategories
+                        .map((c) => Expanded(child: _categoryTile(c, size: 50)))
+                        .toList(),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        SliverToBoxAdapter(child: _buildTopAttractionsSection()),
-        SliverToBoxAdapter(child: _buildTravelGetawaysSection()),
-        SliverToBoxAdapter(child: _buildWeekendGetawaySection()),
-        SliverToBoxAdapter(child: _buildExploreSection()),
-        const SliverToBoxAdapter(child: SizedBox(height: 24)),
-      ],
+          SliverToBoxAdapter(child: _buildTopAttractionsSection()),
+          SliverToBoxAdapter(child: _buildTravelGetawaysSection()),
+          SliverToBoxAdapter(child: _buildWeekendGetawaySection()),
+          SliverToBoxAdapter(child: _buildExploreSection()),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        ],
+      ),
     );
   }
 
   Widget _categoryTile(_CategoryItem item, {required double size}) {
     return SizedBox(
-      width: 64,
+      width: double.infinity,
       child: Column(
         children: [
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: item.color.withOpacity(0.14),
-              border: Border.all(color: item.color.withOpacity(0.45)),
-            ),
-            child: Icon(item.icon, color: item.color, size: size * 0.52),
+          CategoryIcon(
+            icon: item.icon,
+            color: item.color,
+            imageAsset: item.imageAsset,
+            size: size,
           ),
           const SizedBox(height: 6),
           Text(
@@ -270,7 +350,7 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -312,32 +392,29 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 175,
+            height: 300,
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               scrollDirection: Axis.horizontal,
               itemCount: _topAttractions.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final place = _topAttractions[index];
                 return SizedBox(
-                  width: 148,
+                  width: 172,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Stack(
                         children: [
-                          Container(
-                            height: 108,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              gradient: LinearGradient(colors: place.colors),
-                            ),
-                            child: Icon(
-                              place.icon,
-                              color: Colors.white38,
-                              size: 42,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.asset(
+                              AppPictures.travelAttractions[index %
+                                  AppPictures.travelAttractions.length],
+                              height: 222,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
                             ),
                           ),
                           Positioned(
@@ -445,125 +522,173 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
 
   Widget _buildTravelGetawaysSection() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFE3F2FD), Color(0xFFFFFFFF)],
+        color: const Color(0xFFF1F3FE),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: const Color(0xFFC0C6D6).withValues(alpha: 0.6),
         ),
-        border: Border.all(color: const Color(0xFFBBDEFB)),
       ),
-      child: Column(
-        children: [
-          Row(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = (constraints.maxWidth / 360)
+              .clamp(0.85, 1.15)
+              .toDouble();
+          final imageWidth = 48 * scale;
+          final imageHeight = 40 * scale;
+          final cardWidth = (constraints.maxWidth - 8) / 2;
+          final cardHeight = imageHeight + 8 * scale;
+          return Column(
             children: [
-              const Icon(Icons.luggage, color: activeBlue, size: 18),
-              const SizedBox(width: 6),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Travel Getaways',
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 32 * scale,
+                    height: 32 * scale,
+                    margin: EdgeInsets.only(right: 8 * scale),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF005BAF),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.luggage_rounded,
+                      color: Colors.white,
+                      size: 18 * scale,
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Travel Getaways',
+                          style: TextStyle(
+                            fontSize: 20 * scale,
+                            height: 1.25,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF181C23),
+                          ),
+                        ),
+                        Text(
+                          'Holidays, weekends & quick trips from the city',
+                          style: TextStyle(
+                            fontSize: 12 * scale,
+                            height: 1.35,
+                            color: const Color(0xFF404754),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {},
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      'See all',
                       style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF0D47A1),
+                        fontSize: 13 * scale,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF005BAF),
                       ),
                     ),
-                    Text(
-                      'Holidays, weekends & quick trips from the city.',
-                      style: TextStyle(fontSize: 10.5, color: Colors.blueGrey),
-                    ),
-                  ],
-                ),
-              ),
-              TextButton(
-                onPressed: () {},
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.zero,
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                child: const Text(
-                  'See all >',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: activeBlue,
                   ),
+                ],
+              ),
+              SizedBox(height: 12 * scale),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: _travelGetaways.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                  childAspectRatio: cardWidth / cardHeight,
                 ),
+                itemBuilder: (context, index) {
+                  final city = _travelGetaways[index];
+                  return Container(
+                    padding: EdgeInsets.all(4 * scale),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFFC0C6D6).withValues(alpha: 0.6),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.06),
+                          blurRadius: 3,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(6),
+                          child: Image.asset(
+                            city.image,
+                            width: imageWidth,
+                            height: imageHeight,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  width: imageWidth,
+                                  height: imageHeight,
+                                  color: city.color.withValues(alpha: 0.12),
+                                  alignment: Alignment.center,
+                                  child: Icon(
+                                    city.icon,
+                                    color: city.color,
+                                    size: 20 * scale,
+                                  ),
+                                ),
+                          ),
+                        ),
+                        SizedBox(width: 8 * scale),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                city.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 14 * scale,
+                                  fontWeight: FontWeight.w700,
+                                  color: const Color(0xFF181C23),
+                                ),
+                              ),
+                              Text(
+                                city.duration,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12 * scale,
+                                  color: const Color(0xFF404754),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
             ],
-          ),
-          const SizedBox(height: 10),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _travelGetaways.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              crossAxisSpacing: 8,
-              mainAxisSpacing: 8,
-              childAspectRatio: 1.85,
-            ),
-            itemBuilder: (context, index) {
-              final city = _travelGetaways[index];
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.04),
-                      blurRadius: 4,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 15,
-                      backgroundColor: city.color.withOpacity(0.15),
-                      child: Icon(city.icon, size: 16, color: city.color),
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            city.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          Text(
-                            '🚗 ${city.duration}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 9,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -608,15 +733,15 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 215,
+            height: 280,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _weekendSpots.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final spot = _weekendSpots[index];
                 return Container(
-                  width: 156,
+                  width: 176,
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -628,17 +753,14 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
                     children: [
                       Stack(
                         children: [
-                          Container(
-                            height: 92,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              gradient: LinearGradient(colors: spot.colors),
-                            ),
-                            child: const Icon(
-                              Icons.villa,
-                              color: Colors.white38,
-                              size: 36,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              AppPictures.weekendSpots[index %
+                                  AppPictures.weekendSpots.length],
+                              height: 142,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
                             ),
                           ),
                           Positioned(
@@ -860,6 +982,7 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
   }
 
   Widget _buildExplorePhotoCard(_ExplorePlaceItem item) {
+    final imageIndex = _explorePlaces.indexOf(item);
     return Container(
       height: item.height,
       margin: const EdgeInsets.only(bottom: 10),
@@ -873,6 +996,28 @@ class _DerLengTabScreenState extends State<DerLengTabScreen> {
       ),
       child: Stack(
         children: [
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.asset(
+                AppPictures.travelAttractions[imageIndex %
+                    AppPictures.travelAttractions.length],
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black87],
+                ),
+              ),
+            ),
+          ),
           Positioned(
             top: 8,
             right: 8,
@@ -940,7 +1085,8 @@ class _CategoryItem {
   final String label;
   final IconData icon;
   final Color color;
-  const _CategoryItem(this.label, this.icon, this.color);
+  final String? imageAsset;
+  const _CategoryItem(this.label, this.icon, this.color, [this.imageAsset]);
 }
 
 class _AttractionItem {
@@ -952,7 +1098,7 @@ class _AttractionItem {
   final String distance;
   final List<Color> colors;
   final IconData icon;
-  bool isFav;
+  bool isFav = false;
 
   _AttractionItem({
     required this.title,
@@ -963,7 +1109,6 @@ class _AttractionItem {
     required this.distance,
     required this.colors,
     required this.icon,
-    this.isFav = false,
   });
 }
 
@@ -972,7 +1117,14 @@ class _GetawayCityItem {
   final String duration;
   final IconData icon;
   final Color color;
-  const _GetawayCityItem(this.name, this.duration, this.icon, this.color);
+  final String image;
+  const _GetawayCityItem(
+    this.name,
+    this.duration,
+    this.icon,
+    this.color,
+    this.image,
+  );
 }
 
 class _WeekendSpotItem {
@@ -984,7 +1136,7 @@ class _WeekendSpotItem {
   final List<String> tags;
   final String driveTime;
   final List<Color> colors;
-  bool isFav;
+  bool isFav = false;
 
   _WeekendSpotItem({
     required this.title,
@@ -995,7 +1147,6 @@ class _WeekendSpotItem {
     required this.tags,
     required this.driveTime,
     required this.colors,
-    this.isFav = false,
   });
 }
 
@@ -1007,7 +1158,7 @@ class _ExplorePlaceItem {
   final String distance;
   final double height;
   final List<Color> colors;
-  bool isFav;
+  bool isFav = false;
 
   _ExplorePlaceItem(
     this.title,
@@ -1016,7 +1167,6 @@ class _ExplorePlaceItem {
     this.reviews,
     this.distance,
     this.height,
-    this.colors, {
-    this.isFav = false,
-  });
+    this.colors,
+  );
 }

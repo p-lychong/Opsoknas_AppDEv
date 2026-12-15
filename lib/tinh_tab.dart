@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
+import 'app_pictures.dart';
+import 'widgets/category_icon.dart';
 
 class TinhTabScreen extends StatefulWidget {
   const TinhTabScreen({super.key});
@@ -13,50 +15,55 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
   int _selectedExploreFilter = 0;
 
   final List<_BrandCircleItem> _topBrands = const [
-    _BrandCircleItem('Kpik Kpok', Icons.toys, Color(0xFF29B6F6), Colors.white),
+    _BrandCircleItem(
+      'Kpik Kpok',
+      Icons.toys_rounded,
+      Color(0xFF0288D1),
+      'assets/picture_for_app/Icon/shopping-basket.png',
+    ),
     _BrandCircleItem(
       'Brightsun Solar',
-      Icons.wb_sunny,
-      Color(0xFFFFD54F),
-      Color(0xFF1A237E),
+      Icons.wb_sunny_rounded,
+      Color(0xFFF9A825),
+      'assets/picture_for_app/Icon/willpower.png',
     ),
     _BrandCircleItem(
       'ReaderBloc',
-      Icons.menu_book,
-      Color(0xFFE0E0E0),
-      Color(0xFF37474F),
+      Icons.menu_book_rounded,
+      Color(0xFF5E35B1),
+      'assets/picture_for_app/Icon/tea.png',
     ),
     _BrandCircleItem(
       'Store Z',
-      Icons.checkroom,
-      Color(0xFF111111),
-      Colors.white,
+      Icons.checkroom_rounded,
+      Color(0xFF263238),
+      'assets/picture_for_app/Icon/shopping-bag.png',
     ),
   ];
 
   final List<_DealProductItem> _tenhDeals = const [
     _DealProductItem(
-      'Kiwi Hair Dryer',
-      '\$ 18.5',
-      Icons.air,
+      'Leather Dress Shoes',
+      '\$ 29.5',
+      Icons.checkroom,
       Color(0xFFF48FB1),
     ),
     _DealProductItem(
-      'Fruit Mixer',
-      '\$ 24.5',
-      Icons.blender,
+      'Solar Panel Kit',
+      '\$ 68.5',
+      Icons.solar_power,
       Color(0xFF66BB6A),
     ),
     _DealProductItem(
-      'Jiya Rice Cooker',
-      '\$ 68.5',
-      Icons.rice_bowl,
+      'Wireless Earbuds',
+      '\$ 24.5',
+      Icons.headphones,
       Color(0xFFFF7043),
     ),
     _DealProductItem(
-      'Washing Machine',
-      '\$ 218.5',
-      Icons.local_laundry_service,
+      'Bluetooth Speaker',
+      '\$ 18.5',
+      Icons.speaker,
       Color(0xFF90A4AE),
     ),
     _DealProductItem(
@@ -89,18 +96,30 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
     _AccessoryCategoryItem(
       'Phone Cases',
       'Protection & Style',
-      Icons.phone_iphone,
+      Icons.phone_iphone_rounded,
+      Color(0xFF039BE5),
+      'assets/picture_for_app/Icon/online-shopping.png',
     ),
     _AccessoryCategoryItem(
       'Chargers & Cables',
-      'Fast · GaN · Durable',
-      Icons.bolt,
+      'Fast charging \u00b7 GaN \u00b7 Durable',
+      Icons.bolt_rounded,
+      Color(0xFFFFA000),
+      'assets/picture_for_app/Icon/food-container.png',
     ),
-    _AccessoryCategoryItem('Audio', 'Headphones · Earbuds', Icons.headphones),
+    _AccessoryCategoryItem(
+      'Audio',
+      'Headphones \u00b7 Earbuds',
+      Icons.headphones_rounded,
+      Color(0xFFE84393),
+      'assets/picture_for_app/Icon/tv.png',
+    ),
     _AccessoryCategoryItem(
       'Other Accessories',
-      'Stand · Mount · Hub',
-      Icons.devices_other,
+      'Stand \u00b7 Mount \u00b7 Hub',
+      Icons.devices_other_rounded,
+      Color(0xFF43A047),
+      'assets/picture_for_app/Icon/shopping-basket.png',
     ),
   ];
 
@@ -150,10 +169,10 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
   ];
 
   final List<String> _exploreFilters = [
-    'ទំនិញ',
-    'សម្ភារៈប្រើប្រាស់',
-    'បច្ចេកវិទ្យា',
-    'សម្ភារៈកម្សាន្ត',
+    'All',
+    'Best Sellers',
+    'New Arrivals',
+    'Top Rated',
   ];
 
   final List<_ExploreProductItem> _exploreProducts = [
@@ -163,7 +182,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       rating: 4.8,
       reviews: 520,
       sold: '1.2K sold',
-      height: 185,
+      height: 230,
       colors: [Color(0xFF37474F), Color(0xFF1C252A)],
       icon: Icons.checkroom,
     ),
@@ -173,7 +192,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       rating: 4.7,
       reviews: 386,
       sold: '980 sold',
-      height: 185,
+      height: 230,
       colors: [Color(0xFF263238), Color(0xFF111827)],
       icon: Icons.headphones,
     ),
@@ -183,7 +202,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       rating: 4.6,
       reviews: 410,
       sold: '1.6K sold',
-      height: 195,
+      height: 240,
       colors: [Color(0xFF455A64), Color(0xFF212121)],
       icon: Icons.backpack,
     ),
@@ -193,7 +212,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       rating: 4.8,
       reviews: 340,
       sold: '2.1K sold',
-      height: 195,
+      height: 240,
       colors: [Color(0xFF546E7A), Color(0xFF263238)],
       icon: Icons.local_drink,
     ),
@@ -203,7 +222,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       rating: 4.7,
       reviews: 298,
       sold: '860 sold',
-      height: 185,
+      height: 230,
       colors: [Color(0xFF37474F), Color(0xFF111827)],
       icon: Icons.watch,
     ),
@@ -213,7 +232,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       rating: 4.8,
       reviews: 452,
       sold: '1.4K sold',
-      height: 185,
+      height: 230,
       colors: [Color(0xFF2E7D32), Color(0xFF1B5E20)],
       icon: Icons.directions_walk,
     ),
@@ -221,48 +240,41 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: OpsoknasHeader(
-            bottomPadding: 72,
-            overlappingCard: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: _topBrands.map(_buildBrandCircle).toList(),
+    return ColoredBox(
+      color: const Color(0xFFF3F7FC),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: OpsoknasHeader(
+              bottomPadding: 72,
+              overlappingCard: Row(
+                children: _topBrands
+                    .map((brand) => Expanded(child: _buildBrandCircle(brand)))
+                    .toList(),
+              ),
             ),
           ),
-        ),
-        SliverToBoxAdapter(child: _buildTenhOnlineDealsSection()),
-        SliverToBoxAdapter(child: _buildAmayaSection()),
-        SliverToBoxAdapter(child: _buildBookShopSection()),
-        SliverToBoxAdapter(child: _buildStoreZSection()),
-        SliverToBoxAdapter(child: _buildExploreSection()),
-        const SliverToBoxAdapter(child: SizedBox(height: 24)),
-      ],
+          SliverToBoxAdapter(child: _buildTenhOnlineDealsSection()),
+          SliverToBoxAdapter(child: _buildAmayaSection()),
+          SliverToBoxAdapter(child: _buildBookShopSection()),
+          SliverToBoxAdapter(child: _buildStoreZSection()),
+          SliverToBoxAdapter(child: _buildExploreSection()),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        ],
+      ),
     );
   }
 
   Widget _buildBrandCircle(_BrandCircleItem item) {
     return SizedBox(
-      width: 72,
+      width: double.infinity,
       child: Column(
         children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: item.circleBg,
-              border: Border.all(color: Colors.grey.shade200, width: 1.5),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.06),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Icon(item.icon, color: item.iconColor, size: 24),
+          CategoryIcon(
+            icon: item.icon,
+            color: item.iconColor,
+            imageAsset: item.imageAsset,
+            size: 50,
           ),
           const SizedBox(height: 6),
           Text(
@@ -282,168 +294,193 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
   }
 
   Widget _buildTenhOnlineDealsSection() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
-      child: Column(
-        children: [
-          Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = (constraints.maxWidth / 390).clamp(0.9, 1.2);
+        return Padding(
+          padding: EdgeInsets.fromLTRB(16 * scale, 14 * scale, 16 * scale, 8),
+          child: Column(
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade200),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(
-                      Icons.shopping_cart,
-                      color: Color(0xFFE65100),
-                      size: 18,
+              Row(
+                children: [
+                  Container(
+                    width: 38 * scale,
+                    height: 38 * scale,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE1F3FF),
+                      borderRadius: BorderRadius.circular(12 * scale),
                     ),
-                    SizedBox(width: 5),
-                    Column(
+                    child: Icon(
+                      Icons.shopping_cart,
+                      color: const Color(0xFF087F8C),
+                      size: 22 * scale,
+                    ),
+                  ),
+                  SizedBox(width: 12 * scale),
+                  Expanded(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Tenh Online',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFFE65100),
+                        RichText(
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          text: TextSpan(
+                            style: TextStyle(
+                              fontSize: 24 * scale,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFF182230),
+                              height: 1.05,
+                            ),
+                            children: const [
+                              TextSpan(text: 'Tenh '),
+                              TextSpan(
+                                text: 'Online',
+                                style: TextStyle(color: Color(0xFF087F8C)),
+                              ),
+                            ],
                           ),
                         ),
+                        SizedBox(height: 3 * scale),
                         Text(
                           'EASY BUY, EASY SELL',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 7.5,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.grey,
+                            fontSize: 11 * scale,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF536174),
+                            letterSpacing: 0.2,
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD32F2F),
-                    borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text(
-                    "Today's Best Deals",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                  SizedBox(width: 10 * scale),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 14 * scale,
+                      vertical: 8 * scale,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFC8171D),
+                      borderRadius: BorderRadius.circular(24 * scale),
+                    ),
+                    child: Text(
+                      "Today's Best Deals",
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12 * scale,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
+                ],
+              ),
+              SizedBox(height: 12 * scale),
+              Container(
+                padding: EdgeInsets.all(8 * scale),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20 * scale),
+                  border: Border.all(color: const Color(0xFFD8DEE8)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF14213D).withValues(alpha: 0.04),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: List.generate(_tenhDeals.take(4).length, (index) {
+                    final deal = _tenhDeals[index];
+                    return Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 4 * scale),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AspectRatio(
+                              aspectRatio: 1,
+                              child: Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Positioned.fill(
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(
+                                        12 * scale,
+                                      ),
+                                      child: Image.asset(
+                                        AppPictures.shoppingDeals[index],
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    right: 0,
+                                    bottom: -2 * scale,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8 * scale,
+                                        vertical: 2 * scale,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFC8171D),
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(14 * scale),
+                                          bottomRight: Radius.circular(
+                                            18 * scale,
+                                          ),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'Deal',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 10 * scale,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 8 * scale),
+                            Text(
+                              deal.price,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13 * scale,
+                                fontWeight: FontWeight.w800,
+                                color: const Color(0xFFC8171D),
+                              ),
+                            ),
+                            SizedBox(height: 3 * scale),
+                            Text(
+                              deal.name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12 * scale,
+                                height: 1.15,
+                                color: const Color(0xFF182230),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: _tenhDeals.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 10,
-                childAspectRatio: 0.72,
-              ),
-              itemBuilder: (context, index) {
-                final deal = _tenhDeals[index];
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Stack(
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: deal.color.withOpacity(0.14),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Icon(deal.icon, color: deal.color, size: 34),
-                          ),
-                          Positioned(
-                            bottom: 4,
-                            right: 0,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 5,
-                                vertical: 2,
-                              ),
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFD32F2F),
-                                borderRadius: BorderRadius.horizontal(
-                                  left: Radius.circular(6),
-                                ),
-                              ),
-                              child: const Text(
-                                'Discount',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 7.5,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      deal.price,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFFD32F2F),
-                      ),
-                    ),
-                    Text(
-                      deal.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF37474F),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -511,7 +548,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  '✓ High Quality    ✓ Genuine & Reliable    ✓ Fast Delivery',
+                  'High Quality   ·   Genuine & Reliable   ·   Fast Delivery',
                   style: TextStyle(fontSize: 9.5, color: Color(0xFF475569)),
                 ),
               ],
@@ -535,14 +572,12 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                     ),
                     child: Column(
                       children: [
-                        Container(
-                          height: 46,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: activeBlue.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Icon(cat.icon, color: activeBlue, size: 24),
+                        CategoryIcon(
+                          icon: cat.icon,
+                          color: cat.color,
+                          imageAsset: cat.imageAsset,
+                          size: 50,
+                          cornerRadius: 14,
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -637,15 +672,15 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 190,
+            height: 300,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _books.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final book = _books[index];
                 return Container(
-                  width: 128,
+                  width: 144,
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -670,6 +705,16 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                                 size: 38,
                               ),
                             ),
+                            if (index < AppPictures.books.length)
+                              Positioned.fill(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    AppPictures.books[index],
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                             Positioned(
                               top: 6,
                               right: 6,
@@ -745,8 +790,8 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        color: const Color(0xFF2C2F37),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -755,11 +800,11 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
             children: [
               const CircleAvatar(
                 radius: 16,
-                backgroundColor: Color(0xFF111827),
+                backgroundColor: Colors.white,
                 child: Text(
                   'Z',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFF111827),
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -775,12 +820,12 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w900, color: Colors.white70
                       ),
                     ),
                     Text(
                       'Local Brand · Khmer Identity · Premium Tee',
-                      style: TextStyle(fontSize: 10, color: Colors.grey),
+                      style: TextStyle(fontSize: 10, color: Colors.white70),
                     ),
                   ],
                 ),
@@ -793,12 +838,12 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _storeZDrops.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final drop = _storeZDrops[index];
                 return Container(
                   width: 132,
-                  padding: const EdgeInsets.all(10),
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
                     gradient: LinearGradient(
@@ -807,36 +852,57 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                       colors: drop.colors,
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Text(
-                        drop.title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                        ),
+                      Image.asset(
+                        AppPictures.storeZDrops[index],
+                        fit: BoxFit.cover,
                       ),
-                      Text(
-                        drop.subtitle,
-                        maxLines: 2,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 9.5,
-                        ),
-                      ),
-                      const Spacer(),
-                      const Align(
-                        alignment: Alignment.bottomRight,
-                        child: CircleAvatar(
-                          radius: 12,
-                          backgroundColor: Colors.white24,
-                          child: Icon(
-                            Icons.chevron_right,
-                            color: Colors.white,
-                            size: 16,
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.black12, Colors.black87],
                           ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              drop.title,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              drop.subtitle,
+                              maxLines: 2,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 9.5,
+                              ),
+                            ),
+                            const Spacer(),
+                            const Align(
+                              alignment: Alignment.bottomRight,
+                              child: CircleAvatar(
+                                radius: 12,
+                                backgroundColor: Colors.white24,
+                                child: Icon(
+                                  Icons.chevron_right,
+                                  color: Colors.white,
+                                  size: 16,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -867,7 +933,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
             child: Row(
               children: [
                 const Text(
-                  '✨ Explore',
+                  '\u2728 Explore',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(width: 10),
@@ -919,6 +985,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
   }
 
   Widget _buildExploreCard(_ExploreProductItem item) {
+    final imageIndex = _exploreProducts.indexOf(item);
     return Container(
       height: item.height,
       margin: const EdgeInsets.only(bottom: 10),
@@ -932,11 +999,26 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       ),
       child: Stack(
         children: [
-          Center(
-            child: Icon(
-              item.icon,
-              color: Colors.white.withOpacity(0.25),
-              size: 54,
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.asset(
+                AppPictures.shopExplore[imageIndex %
+                    AppPictures.shopExplore.length],
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black87],
+                ),
+              ),
             ),
           ),
           Positioned(
@@ -1019,9 +1101,14 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
 class _BrandCircleItem {
   final String label;
   final IconData icon;
-  final Color circleBg;
   final Color iconColor;
-  const _BrandCircleItem(this.label, this.icon, this.circleBg, this.iconColor);
+  final String imageAsset;
+  const _BrandCircleItem(
+    this.label,
+    this.icon,
+    this.iconColor,
+    this.imageAsset,
+  );
 }
 
 class _DealProductItem {
@@ -1036,7 +1123,15 @@ class _AccessoryCategoryItem {
   final String title;
   final String subtitle;
   final IconData icon;
-  const _AccessoryCategoryItem(this.title, this.subtitle, this.icon);
+  final Color color;
+  final String imageAsset;
+  const _AccessoryCategoryItem(
+    this.title,
+    this.subtitle,
+    this.icon,
+    this.color,
+    this.imageAsset,
+  );
 }
 
 class _BookItem {
@@ -1044,14 +1139,13 @@ class _BookItem {
   final String category;
   final String price;
   final List<Color> colors;
-  bool isFav;
+  bool isFav = false;
 
   _BookItem({
     required this.title,
     required this.category,
     required this.price,
     required this.colors,
-    this.isFav = false,
   });
 }
 
@@ -1075,7 +1169,7 @@ class _ExploreProductItem {
   final double height;
   final List<Color> colors;
   final IconData icon;
-  bool isFav;
+  bool isFav = false;
 
   _ExploreProductItem({
     required this.title,
@@ -1086,6 +1180,5 @@ class _ExploreProductItem {
     required this.height,
     required this.colors,
     required this.icon,
-    this.isFav = false,
   });
 }

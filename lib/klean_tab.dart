@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
+import 'app_pictures.dart';
+import 'widgets/category_icon.dart';
+import 'klean_place_detail_screen.dart';
 
 class KleanTabScreen extends StatefulWidget {
   const KleanTabScreen({super.key});
@@ -13,18 +16,63 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
   int _selectedExploreFilter = 0;
 
   final List<_CategoryItem> _topCategories = const [
-    _CategoryItem('Outdoor Pub', Icons.local_bar, Color(0xFFEC407A)),
-    _CategoryItem('Cafe Hopping', Icons.castle, Color(0xFF29B6F6)),
-    _CategoryItem('Skybar', Icons.apartment, Color(0xFFFF7043)),
-    _CategoryItem('Weekends', Icons.beach_access, Color(0xFF66BB6A)),
+    _CategoryItem(
+      'Outdoor Pub',
+      Icons.local_bar_rounded,
+      Color(0xFFEC407A),
+      'assets/picture_for_app/Icon/cocktail.png',
+    ),
+    _CategoryItem(
+      'Cafe Hopping',
+      Icons.local_cafe_rounded,
+      Color(0xFF29B6F6),
+      'assets/picture_for_app/Icon/expresso.png',
+    ),
+    _CategoryItem(
+      'Skybar',
+      Icons.apartment_rounded,
+      Color(0xFFFF7043),
+      'assets/picture_for_app/Icon/party.png',
+    ),
+    _CategoryItem(
+      'Weekends',
+      Icons.beach_access_rounded,
+      Color(0xFF66BB6A),
+      'assets/picture_for_app/Icon/weekend-trip.png',
+    ),
   ];
 
   final List<_CategoryItem> _khmerCategories = const [
-    _CategoryItem('បង្អែម ក្រុង', Icons.set_meal, Color(0xFF8D6E63)),
-    _CategoryItem('ដាំបាយក្រុង', Icons.restaurant, Color(0xFFEF5350)),
-    _CategoryItem('ភោជនី ក្រុង', Icons.ramen_dining, Color(0xFF26A69A)),
-    _CategoryItem('អាហារក្រុង', Icons.storefront, Color(0xFFFFA726)),
-    _CategoryItem('បង្អែមក្រុង', Icons.bakery_dining, Color(0xFF7E57C2)),
+    _CategoryItem(
+      '\u1794\u1784\u17d2\u17a2\u17c2\u1798 \u1786\u17d2\u1784\u17b6\u1789\u17cb',
+      Icons.set_meal_rounded,
+      Color(0xFF8D6E63),
+      'assets/picture_for_app/Icon/pancakes.png',
+    ),
+    _CategoryItem(
+      '\u1795\u17b6\u1780\u17cb\u17a1\u17bc\u179c\u1786\u17d2\u1784\u17b6\u1789\u17cb',
+      Icons.restaurant_rounded,
+      Color(0xFFEF5350),
+      'assets/picture_for_app/Icon/steak.png',
+    ),
+    _CategoryItem(
+      '\u1796\u17c4\u17c7\u1782\u17c4 \u1786\u17d2\u1784\u17b6\u1789\u17cb',
+      Icons.ramen_dining_rounded,
+      Color(0xFF26A69A),
+      'assets/picture_for_app/Icon/hotpot.png',
+    ),
+    _CategoryItem(
+      '\u179b\u178f\u1786\u17b6\u1786\u17d2\u1784\u17b6\u1789\u17cb',
+      Icons.storefront_rounded,
+      Color(0xFFFFA726),
+      'assets/picture_for_app/Icon/kiosk.png',
+    ),
+    _CategoryItem(
+      '\u1794\u17b6\u1789\u17cb\u1786\u17c2\u179c\u1786\u17d2\u1784\u17b6\u1789\u17cb',
+      Icons.bakery_dining_rounded,
+      Color(0xFF7E57C2),
+      'assets/picture_for_app/Icon/salad.png',
+    ),
   ];
 
   final List<_PlaceCardData> _randomGoodFood = [
@@ -87,6 +135,36 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
     ),
   ];
 
+  final List<_OutdoorEateryItem> _outdoorEateries = [
+    _OutdoorEateryItem(
+      'The Jungle Caf\u00e9',
+      'Garden \u00b7 Khmer & Western',
+      'GREEN SPACE',
+      4.7,
+      '2.3 km',
+      'Nature Vibes',
+      Color(0xFF2E7D32),
+    ),
+    _OutdoorEateryItem(
+      'Yard 89',
+      'Local Food \u00b7 BBQ',
+      'STREET STYLE',
+      4.5,
+      '1.8 km',
+      'Chill Spot',
+      Color(0xFFEF6C00),
+    ),
+    _OutdoorEateryItem(
+      'Tonle Terrace',
+      'Riverside \u00b7 Khmer',
+      'RIVER VIEW',
+      4.6,
+      '3.4 km',
+      'Sunset Vibes',
+      Color(0xFF0288D1),
+    ),
+  ];
+
   final List<_AreaItem> _popularAreas = const [
     _AreaItem('Near Me', '12+food near you', Icons.my_location),
     _AreaItem('BKK1', '150+places', Icons.location_city),
@@ -99,10 +177,10 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
   ];
 
   final List<String> _exploreFilters = [
-    'ទាំងអស់',
-    'ម្ហូបអាហារ',
-    'កាហ្វេក្តីស្រមៃ',
-    'សកម្មភាពកម្សាន្ត',
+    '\u1791\u17b6\u17c6\u1784\u17a2\u179f\u17cb',
+    '\u1798\u17d2\u17a0\u17bc\u1794\u17a2\u17b6\u17a0\u17b6\u179a',
+    '\u1780\u17b6\u179a\u17a0\u17bc\u1794\u1785\u17bb\u1780',
+    '\u179f\u1798\u17d2\u179a\u1780\u1785\u17bb\u1784\u179f\u1794\u17d2\u178f\u17b6\u17a0\u17cd',
   ];
 
   final List<_ExplorePlaceItem> _explorePlaces = [
@@ -164,52 +242,55 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: OpsoknasHeader(
-            overlappingCard: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _topCategories
-                      .map((c) => _categoryTile(c, size: 46))
-                      .toList(),
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: _khmerCategories
-                      .map((c) => _categoryTile(c, size: 40))
-                      .toList(),
-                ),
-              ],
+    final baseTheme = Theme.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(fontFamily: 'KhmerOSBattambang'),
+      ),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: OpsoknasHeader(
+              overlappingCard: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: _topCategories
+                        .map((c) => Expanded(child: _categoryTile(c, size: 50)))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: _khmerCategories
+                        .map((c) => Expanded(child: _categoryTile(c, size: 50)))
+                        .toList(),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        SliverToBoxAdapter(child: _buildRandomGoodFood()),
-        SliverToBoxAdapter(child: _buildCafePicks()),
-        SliverToBoxAdapter(child: _buildPopularAround()),
-        SliverToBoxAdapter(child: _buildExploreSection()),
-        const SliverToBoxAdapter(child: SizedBox(height: 20)),
-      ],
+          SliverToBoxAdapter(child: _buildRandomGoodFood()),
+          SliverToBoxAdapter(child: _buildCafePicks()),
+          SliverToBoxAdapter(child: _buildPopularAround()),
+          SliverToBoxAdapter(child: _buildOutdoorEatery()),
+          SliverToBoxAdapter(child: _buildExploreSection()),
+          const SliverToBoxAdapter(child: SizedBox(height: 20)),
+        ],
+      ),
     );
   }
 
   Widget _categoryTile(_CategoryItem item, {required double size}) {
     return SizedBox(
-      width: 64,
+      width: double.infinity,
       child: Column(
         children: [
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: item.color.withOpacity(0.14),
-              border: Border.all(color: item.color.withOpacity(0.45)),
-            ),
-            child: Icon(item.icon, color: item.color, size: size * 0.52),
+          CategoryIcon(
+            icon: item.icon,
+            color: item.color,
+            imageAsset: item.imageAsset,
+            size: size,
           ),
           const SizedBox(height: 6),
           Text(
@@ -238,8 +319,16 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: [
-                const Icon(Icons.shuffle, color: activeBlue, size: 18),
-                const SizedBox(width: 6),
+                const CircleAvatar(
+                  radius: 16,
+                  backgroundColor: Color(0xFFE3F2FD),
+                  child: Icon(
+                    Icons.casino_rounded,
+                    color: activeBlue,
+                    size: 17,
+                  ),
+                ),
+                const SizedBox(width: 8),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,6 +342,8 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
                       ),
                       Text(
                         "Let's surprise you with something tasty around the city!",
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontSize: 10.5, color: Colors.grey),
                       ),
                     ],
@@ -287,7 +378,7 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               scrollDirection: Axis.horizontal,
               itemCount: _randomGoodFood.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final item = _randomGoodFood[index];
                 return Container(
@@ -302,19 +393,15 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
                     children: [
                       Stack(
                         children: [
-                          Container(
-                            height: 102,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(14),
-                              ),
-                              gradient: LinearGradient(colors: item.colors),
+                          ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(14),
                             ),
-                            child: Icon(
-                              item.icon,
-                              color: Colors.white70,
-                              size: 44,
+                            child: Image.asset(
+                              AppPictures.kleanRandomFood[index],
+                              height: 102,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
                             ),
                           ),
                           Positioned(
@@ -481,7 +568,7 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _cafePicks.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final cafe = _cafePicks[index];
                 return SizedBox(
@@ -491,17 +578,13 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
                     children: [
                       Stack(
                         children: [
-                          Container(
-                            height: 118,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              gradient: LinearGradient(colors: cafe.colors),
-                            ),
-                            child: const Icon(
-                              Icons.park,
-                              color: Colors.white38,
-                              size: 46,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(14),
+                            child: Image.asset(
+                              AppPictures.kleanCafes[index],
+                              height: 118,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
                             ),
                           ),
                           Positioned(
@@ -557,76 +640,326 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
 
   Widget _buildPopularAround() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFE3F2FD), Color(0xFFFFFFFF)],
+        color: const Color(0xFFF1F3FE),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xFFC0C6D6).withValues(alpha: 0.6),
         ),
-        border: Border.all(color: const Color(0xFFBBDEFB)),
       ),
       child: Column(
         children: [
-          const Text(
-            'Popular Around',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF0D47A1),
-            ),
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 16,
+                backgroundColor: Color(0xFF005BAF),
+                child: Icon(Icons.location_on, color: Colors.white, size: 18),
+              ),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Popular Around',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      'Pick an area. Find something good.',
+                      style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () {},
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: const Text(
+                  'See all',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: activeBlue,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const Text(
-            'Pick an area. Find something good.',
-            style: TextStyle(fontSize: 11, color: Colors.blueGrey),
-          ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: _popularAreas.length,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
+              crossAxisCount: 2,
               crossAxisSpacing: 8,
               mainAxisSpacing: 8,
-              childAspectRatio: 0.92,
+              childAspectRatio: 3.1,
             ),
             itemBuilder: (context, index) {
               final area = _popularAreas[index];
               return Container(
-                padding: const EdgeInsets.all(6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(0xFFC0C6D6).withValues(alpha: 0.55),
+                  ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: Row(
                   children: [
-                    Icon(area.icon, size: 18, color: activeBlue),
-                    const SizedBox(height: 4),
-                    Text(
-                      area.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    CircleAvatar(
+                      radius: 15,
+                      backgroundColor: const Color(0xFFE0F2FE),
+                      child: Icon(area.icon, size: 16, color: activeBlue),
                     ),
-                    Text(
-                      area.countText,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 8.5, color: Colors.grey),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            area.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            area.countText,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              color: Colors.blueGrey,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               );
             },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOutdoorEatery() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 18,
+                  backgroundColor: Color(0xFFDCFCE7),
+                  child: Icon(
+                    Icons.park_rounded,
+                    color: Color(0xFF15803D),
+                    size: 21,
+                  ),
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Outdoor Eatery',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'Great food, fresh air, around Phnom Penh.',
+                        style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 232,
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              scrollDirection: Axis.horizontal,
+              itemCount: _outdoorEateries.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final place = _outdoorEateries[index];
+                return Container(
+                  width: 176,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: const Color(0xFFC0C6D6).withValues(alpha: 0.6),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 126,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                              AppPictures.kleanOutdoor[index],
+                              fit: BoxFit.cover,
+                            ),
+                            Positioned(
+                              left: 8,
+                              top: 8,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: place.badgeColor.withValues(
+                                    alpha: 0.92,
+                                  ),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  place.badge,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 8.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              right: 8,
+                              top: 8,
+                              child: GestureDetector(
+                                onTap: () =>
+                                    setState(() => place.isFav = !place.isFav),
+                                child: CircleAvatar(
+                                  radius: 13,
+                                  backgroundColor: Colors.black45,
+                                  child: Icon(
+                                    place.isFav
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
+                                    color: place.isFav
+                                        ? Colors.redAccent
+                                        : Colors.white,
+                                    size: 14,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 7, 8, 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              place.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              place.subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 9.5,
+                                color: Colors.blueGrey,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  size: 13,
+                                  color: Colors.amber,
+                                ),
+                                const SizedBox(width: 3),
+                                Text(
+                                  '${place.rating}  ${place.distance}',
+                                  style: const TextStyle(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 3),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: place.badgeColor.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                place.tag,
+                                style: TextStyle(
+                                  fontSize: 8.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: place.badgeColor,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),
@@ -702,77 +1035,116 @@ class _KleanTabScreenState extends State<KleanTabScreen> {
   }
 
   Widget _buildExplorePhotoCard(_ExplorePlaceItem item) {
-    return Container(
-      height: item.height,
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: item.colors,
+    final imageIndex = _explorePlaces.indexOf(item);
+    return InkWell(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => KleanPlaceDetailScreen(
+            name: item.title,
+            category: item.meta,
+            rating: item.rating,
+            reviews: item.reviews,
+            distance: item.distance,
+            image: AppPictures
+                .kleanExplore[imageIndex % AppPictures.kleanExplore.length],
+          ),
         ),
       ),
-      child: Stack(
-        children: [
-          Positioned(
-            top: 8,
-            right: 8,
-            child: GestureDetector(
-              onTap: () => setState(() => item.isFav = !item.isFav),
-              child: CircleAvatar(
-                radius: 14,
-                backgroundColor: Colors.black45,
-                child: Icon(
-                  item.isFav ? Icons.favorite : Icons.favorite_border,
-                  size: 15,
-                  color: item.isFav ? Colors.redAccent : Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        height: item.height,
+        margin: const EdgeInsets.only(bottom: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: item.colors,
+          ),
+        ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  AppPictures.kleanExplore[imageIndex %
+                      AppPictures.kleanExplore.length],
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
-          ),
-          Positioned(
-            left: 10,
-            right: 10,
-            bottom: 10,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.transparent, Colors.black87],
                   ),
                 ),
-                Text(
-                  item.meta,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white70, fontSize: 10),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Icon(Icons.star, color: Colors.amber, size: 13),
-                    const SizedBox(width: 3),
-                    Text(
-                      '${item.rating} (${item.reviews})  |  ${item.distance}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+              ),
             ),
-          ),
-        ],
+            Positioned(
+              top: 8,
+              right: 8,
+              child: GestureDetector(
+                onTap: () => setState(() => item.isFav = !item.isFav),
+                child: CircleAvatar(
+                  radius: 14,
+                  backgroundColor: Colors.black45,
+                  child: Icon(
+                    item.isFav ? Icons.favorite : Icons.favorite_border,
+                    size: 15,
+                    color: item.isFav ? Colors.redAccent : Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 10,
+              right: 10,
+              bottom: 10,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    item.meta,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white70, fontSize: 10),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      const Icon(Icons.star, color: Colors.amber, size: 13),
+                      const SizedBox(width: 3),
+                      Text(
+                        '${item.rating} (${item.reviews})  |  ${item.distance}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -782,7 +1154,8 @@ class _CategoryItem {
   final String label;
   final IconData icon;
   final Color color;
-  const _CategoryItem(this.label, this.icon, this.color);
+  final String? imageAsset;
+  const _CategoryItem(this.label, this.icon, this.color, [this.imageAsset]);
 }
 
 class _PlaceCardData {
@@ -795,7 +1168,7 @@ class _PlaceCardData {
   final List<String> tags;
   final List<Color> colors;
   final IconData icon;
-  bool isFav;
+  bool isFav = false;
 
   _PlaceCardData({
     required this.title,
@@ -807,7 +1180,6 @@ class _PlaceCardData {
     required this.tags,
     required this.colors,
     required this.icon,
-    this.isFav = false,
   });
 }
 
@@ -826,6 +1198,27 @@ class _CafePickItem {
   );
 }
 
+class _OutdoorEateryItem {
+  final String title;
+  final String subtitle;
+  final String badge;
+  final double rating;
+  final String distance;
+  final String tag;
+  final Color badgeColor;
+  bool isFav = false;
+
+  _OutdoorEateryItem(
+    this.title,
+    this.subtitle,
+    this.badge,
+    this.rating,
+    this.distance,
+    this.tag,
+    this.badgeColor,
+  );
+}
+
 class _AreaItem {
   final String name;
   final String countText;
@@ -841,7 +1234,7 @@ class _ExplorePlaceItem {
   final String distance;
   final double height;
   final List<Color> colors;
-  bool isFav;
+  bool isFav = false;
 
   _ExplorePlaceItem(
     this.title,
@@ -850,7 +1243,6 @@ class _ExplorePlaceItem {
     this.reviews,
     this.distance,
     this.height,
-    this.colors, {
-    this.isFav = false,
-  });
+    this.colors,
+  );
 }
