@@ -165,7 +165,7 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                     children: _topRowCategories
                         .map(
                           (item) =>
-                              Expanded(child: _categoryTile(item, size: 50)),
+                              Expanded(child: _categoryTile(item, size: 56)),
                         )
                         .toList(),
                   ),
@@ -175,7 +175,7 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                     children: _bottomRowCategories
                         .map(
                           (item) =>
-                              Expanded(child: _categoryTile(item, size: 50)),
+                              Expanded(child: _categoryTile(item, size: 44)),
                         )
                         .toList(),
                   ),
@@ -206,6 +206,7 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
             color: item.color,
             imageAsset: item.imageAsset,
             size: size,
+            cornerRadius: size / 2,
           ),
           const SizedBox(height: 6),
           Text(
@@ -356,14 +357,26 @@ class _HomeTabScreenState extends State<HomeTabScreen> {
                     ),
                     child: Column(
                       children: [
-                        Image.asset(
-                          mood.imageAsset,
-                          width: 28,
-                          height: 28,
-                          fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) => Text(
-                            mood.fallbackEmoji,
-                            style: const TextStyle(fontSize: 22),
+                        Container(
+                          width: 34,
+                          height: 34,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.82),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: activeBlue.withValues(alpha: 0.12),
+                            ),
+                          ),
+                          child: Image.asset(
+                            mood.imageAsset,
+                            width: 22,
+                            height: 22,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) => Text(
+                              mood.fallbackEmoji,
+                              style: const TextStyle(fontSize: 20),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 4),

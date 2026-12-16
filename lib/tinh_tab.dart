@@ -43,27 +43,27 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
 
   final List<_DealProductItem> _tenhDeals = const [
     _DealProductItem(
-      'Leather Dress Shoes',
-      '\$ 29.5',
-      Icons.checkroom,
+      'Kiwi Hair Dryer',
+      '\$18.50',
+      Icons.air,
       Color(0xFFF48FB1),
     ),
     _DealProductItem(
-      'Solar Panel Kit',
-      '\$ 68.5',
-      Icons.solar_power,
+      'Fruit Mixer',
+      '\$24.50',
+      Icons.blender,
       Color(0xFF66BB6A),
     ),
     _DealProductItem(
-      'Wireless Earbuds',
-      '\$ 24.5',
-      Icons.headphones,
+      'Jiya Cooker',
+      '\$68.50',
+      Icons.rice_bowl,
       Color(0xFFFF7043),
     ),
     _DealProductItem(
-      'Bluetooth Speaker',
-      '\$ 18.5',
-      Icons.speaker,
+      'Smart Washer',
+      '\$218.50',
+      Icons.local_laundry_service,
       Color(0xFF90A4AE),
     ),
     _DealProductItem(
@@ -125,7 +125,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
 
   final List<_BookItem> _books = [
     _BookItem(
-      title: 'The 7 Habits of Highly...',
+      title: 'The 7 Habits',
       category: 'Self-Development',
       price: '\$14.99',
       colors: [Color(0xFFD32F2F), Color(0xFF7F0000)],
@@ -137,7 +137,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       colors: [Color(0xFF1565C0), Color(0xFF0D47A1)],
     ),
     _BookItem(
-      title: 'The Psychology of...',
+      title: 'Mindset & Focus',
       category: 'Psychology',
       price: '\$15.99',
       colors: [Color(0xFF263238), Color(0xFF000000)],
@@ -168,12 +168,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
     ),
   ];
 
-  final List<String> _exploreFilters = [
-    'All',
-    'Best Sellers',
-    'New Arrivals',
-    'Top Rated',
-  ];
+  final List<String> _exploreFilters = ['All', 'Lifestyle', 'Tech', 'Fashion'];
 
   final List<_ExploreProductItem> _exploreProducts = [
     _ExploreProductItem(
@@ -185,6 +180,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       height: 230,
       colors: [Color(0xFF37474F), Color(0xFF1C252A)],
       icon: Icons.checkroom,
+      category: 'fashion',
     ),
     _ExploreProductItem(
       title: 'Amaya Wireless Headphone',
@@ -195,6 +191,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       height: 230,
       colors: [Color(0xFF263238), Color(0xFF111827)],
       icon: Icons.headphones,
+      category: 'tech',
     ),
     _ExploreProductItem(
       title: 'Travel Backpack 30L',
@@ -205,6 +202,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       height: 240,
       colors: [Color(0xFF455A64), Color(0xFF212121)],
       icon: Icons.backpack,
+      category: 'lifestyle',
     ),
     _ExploreProductItem(
       title: 'Z Thermal Bottle 750ml',
@@ -215,6 +213,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       height: 240,
       colors: [Color(0xFF546E7A), Color(0xFF263238)],
       icon: Icons.local_drink,
+      category: 'lifestyle',
     ),
     _ExploreProductItem(
       title: 'Smart Watch Pro',
@@ -225,6 +224,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       height: 230,
       colors: [Color(0xFF37474F), Color(0xFF111827)],
       icon: Icons.watch,
+      category: 'tech',
     ),
     _ExploreProductItem(
       title: 'Z Classic Sneakers',
@@ -235,6 +235,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
       height: 230,
       colors: [Color(0xFF2E7D32), Color(0xFF1B5E20)],
       icon: Icons.directions_walk,
+      category: 'fashion',
     ),
   ];
 
@@ -274,7 +275,8 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
             icon: item.icon,
             color: item.iconColor,
             imageAsset: item.imageAsset,
-            size: 50,
+            size: 56,
+            cornerRadius: 28,
           ),
           const SizedBox(height: 6),
           Text(
@@ -381,7 +383,15 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
               Container(
                 padding: EdgeInsets.all(8 * scale),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFFE1F5FE),
+                      Colors.white,
+                      Color(0xFFFCE4EC),
+                    ],
+                  ),
                   borderRadius: BorderRadius.circular(20 * scale),
                   border: Border.all(color: const Color(0xFFD8DEE8)),
                   boxShadow: [
@@ -397,8 +407,22 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                   children: List.generate(_tenhDeals.take(4).length, (index) {
                     final deal = _tenhDeals[index];
                     return Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 4 * scale),
+                      child: Container(
+                        margin: EdgeInsets.symmetric(horizontal: 3 * scale),
+                        padding: EdgeInsets.all(4 * scale),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.92),
+                          borderRadius: BorderRadius.circular(12 * scale),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(
+                                0xFF14213D,
+                              ).withValues(alpha: 0.04),
+                              blurRadius: 4,
+                              offset: const Offset(0, 1),
+                            ),
+                          ],
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -485,367 +509,515 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
   }
 
   Widget _buildAmayaSection() {
+    const productPhotos = [
+      'assets/picture_for_app/Tenh_Online/3a54a2b1af30299ed19c3752620e4e1d.jpg',
+      'assets/picture_for_app/Tenh_Online/79bbd0a03cdb014bfb51138965facbf2.jpg',
+      'assets/picture_for_app/Tenh_Online/891eed2226770ba794aa35cfb1bb73ab.jpg',
+      'assets/picture_for_app/Tenh_Online/6804f450f240a47d5ba39806081faa25.jpg',
+    ];
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFF0F8FF), Colors.white, Color(0xFFECFBF5)],
+        ),
+        borderRadius: BorderRadius.circular(28),
         border: Border.all(color: const Color(0xFFBBDEFB)),
-      ),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-              gradient: LinearGradient(
-                colors: [Color(0xFFE3F2FD), Color(0xFFF3E5F5)],
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF111827),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Text(
-                        'A Amaya',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    const Expanded(
-                      child: Text(
-                        'Premium Accessories',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF1E293B),
-                        ),
-                      ),
-                    ),
-                    const Text(
-                      'See all >',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: activeBlue,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'High Quality   ·   Genuine & Reliable   ·   Fast Delivery',
-                  style: TextStyle(fontSize: 9.5, color: Color(0xFF475569)),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Row(
-              children: _amayaCategories.map((cat) {
-                return Expanded(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.grey.shade200),
-                    ),
-                    child: Column(
-                      children: [
-                        CategoryIcon(
-                          icon: cat.icon,
-                          color: cat.color,
-                          imageAsset: cat.imageAsset,
-                          size: 50,
-                          cornerRadius: 14,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          cat.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        Text(
-                          cat.subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 7.5,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              4,
-              (i) => Container(
-                width: i == 0 ? 14 : 6,
-                height: 6,
-                margin: const EdgeInsets.symmetric(horizontal: 2),
-                decoration: BoxDecoration(
-                  color: i == 0 ? activeBlue : Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBookShopSection() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        children: [
-          const Row(
-            children: [
-              Icon(Icons.menu_book, color: activeBlue, size: 20),
-              SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Book Shop',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      'Leadership, mindset & personal growth',
-                      style: TextStyle(fontSize: 10.5, color: Colors.grey),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                'See all >',
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: activeBlue,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 300,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: _books.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (context, index) {
-                final book = _books[index];
-                return Container(
-                  width: 144,
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade200),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            Container(
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                gradient: LinearGradient(colors: book.colors),
-                              ),
-                              child: const Icon(
-                                Icons.auto_stories,
-                                color: Colors.white54,
-                                size: 38,
-                              ),
-                            ),
-                            if (index < AppPictures.books.length)
-                              Positioned.fill(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Image.asset(
-                                    AppPictures.books[index],
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
-                            Positioned(
-                              top: 6,
-                              right: 6,
-                              child: GestureDetector(
-                                onTap: () =>
-                                    setState(() => book.isFav = !book.isFav),
-                                child: CircleAvatar(
-                                  radius: 12,
-                                  backgroundColor: Colors.black38,
-                                  child: Icon(
-                                    book.isFav
-                                        ? Icons.favorite
-                                        : Icons.favorite_border,
-                                    size: 13,
-                                    color: book.isFav
-                                        ? Colors.redAccent
-                                        : Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        book.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        book.category,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 9, color: activeBlue),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            book.price,
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                              color: activeBlue,
-                            ),
-                          ),
-                          const Icon(
-                            Icons.add_shopping_cart,
-                            size: 15,
-                            color: activeBlue,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStoreZSection() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF2C2F37),
-        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const CircleAvatar(
-                radius: 16,
-                backgroundColor: Colors.white,
-                child: Text(
-                  'Z',
-                  style: TextStyle(
-                    color: Color(0xFF111827),
-                    fontWeight: FontWeight.w900,
-                  ),
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0871C9),
+                  borderRadius: BorderRadius.circular(18),
+                  boxShadow: [
+                    BoxShadow(
+                      color: activeBlue.withValues(alpha: .16),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.change_history_rounded,
+                  size: 30,
+                  color: Colors.white,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 12),
               const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Store Z  |  CAMBODIAN STREETWEAR FOR GEN Z',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      'Amaya',
                       style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w900, color: Colors.white70
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        height: 1.1,
                       ),
                     ),
                     Text(
-                      'Local Brand · Khmer Identity · Premium Tee',
-                      style: TextStyle(fontSize: 10, color: Colors.white70),
+                      'Premium Accessories',
+                      style: TextStyle(fontSize: 14, color: Color(0xFF536174)),
                     ),
                   ],
                 ),
               ),
+              const Text(
+                'See all',
+                style: TextStyle(
+                  color: Color(0xFF005BAF),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _amayaQualityPill(
+                  Icons.verified,
+                  'High Quality',
+                  const Color(0xFF0566B1),
+                ),
+                const SizedBox(width: 10),
+                _amayaQualityPill(
+                  Icons.shield_outlined,
+                  'Genuine',
+                  const Color(0xFF16804A),
+                ),
+                const SizedBox(width: 10),
+                _amayaQualityPill(
+                  Icons.local_shipping_outlined,
+                  'Fast Delivery',
+                  const Color(0xFFC66B17),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: List.generate(_amayaCategories.length, (index) {
+              final category = _amayaCategories[index];
+              return Expanded(
+                child: Container(
+                  margin: EdgeInsets.only(
+                    right: index == _amayaCategories.length - 1 ? 0 : 7,
+                  ),
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFDDEAF5)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: activeBlue.withValues(alpha: .06),
+                        blurRadius: 5,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AspectRatio(
+                        aspectRatio: 1,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.asset(
+                            productPhotos[index],
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        category.title == 'Chargers & Cables'
+                            ? 'Chargers'
+                            : category.title == 'Other Accessories'
+                            ? 'Stands'
+                            : category.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _amayaQualityPill(IconData icon, String label, Color color) =>
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: .8),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: const Color(0xFFDDEAF5)),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 15, color: color),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      );
+
+  Widget _buildBookShopSection() {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = (constraints.maxWidth / 576).clamp(0.65, 1.0);
+        final cardWidth = constraints.maxWidth * 0.38;
+        final cardHeight = cardWidth * 2.1;
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          padding: EdgeInsets.fromLTRB(16 * scale, 14 * scale, 0, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(right: 16 * scale),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54 * scale,
+                      height: 54 * scale,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFDDF8E8),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.menu_book_rounded,
+                        color: const Color(0xFF11804A),
+                        size: 29 * scale,
+                      ),
+                    ),
+                    SizedBox(width: 12 * scale),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Book Shop',
+                            style: TextStyle(
+                              fontSize: 27 * scale,
+                              height: 1.1,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            'Leadership, mindset & personal growth',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 16 * scale,
+                              color: const Color(0xFF536174),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 10 * scale),
+                    Text(
+                      'See all',
+                      style: TextStyle(
+                        fontSize: 16 * scale,
+                        fontWeight: FontWeight.w700,
+                        color: activeBlue,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 18 * scale),
+              SizedBox(
+                height: cardHeight,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: _books.length,
+                  separatorBuilder: (_, _) => SizedBox(width: 18 * scale),
+                  itemBuilder: (context, index) {
+                    final book = _books[index];
+                    final photoHeight = cardWidth * 1.33;
+                    return Container(
+                      width: cardWidth,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(22 * scale),
+                        border: Border.all(color: const Color(0xFFD9E2EF)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.04),
+                            blurRadius: 5 * scale,
+                            offset: Offset(0, 2 * scale),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: photoHeight,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: book.colors,
+                                    ),
+                                  ),
+                                  child: Icon(
+                                    Icons.auto_stories,
+                                    color: Colors.white54,
+                                    size: 38 * scale,
+                                  ),
+                                ),
+                                if (index < AppPictures.books.length)
+                                  Image.asset(
+                                    AppPictures.books[index],
+                                    fit: BoxFit.cover,
+                                  ),
+                                Positioned(
+                                  top: 8 * scale,
+                                  right: 8 * scale,
+                                  child: GestureDetector(
+                                    onTap: () => setState(
+                                      () => book.isFav = !book.isFav,
+                                    ),
+                                    child: CircleAvatar(
+                                      radius: 21 * scale,
+                                      backgroundColor: Colors.white.withValues(
+                                        alpha: 0.94,
+                                      ),
+                                      child: Icon(
+                                        book.isFav
+                                            ? Icons.favorite
+                                            : Icons.favorite_border,
+                                        size: 23 * scale,
+                                        color: book.isFav
+                                            ? Colors.redAccent
+                                            : const Color(0xFF202733),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                12 * scale,
+                                11 * scale,
+                                12 * scale,
+                                10 * scale,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    book.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 18 * scale,
+                                      height: 1.22,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  SizedBox(height: 7 * scale),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 12 * scale,
+                                      vertical: 5 * scale,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFE1F3FF),
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Text(
+                                      book.category,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 13 * scale,
+                                        fontWeight: FontWeight.w600,
+                                        color: activeBlue,
+                                      ),
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        book.price,
+                                        style: TextStyle(
+                                          fontSize: 18 * scale,
+                                          fontWeight: FontWeight.w800,
+                                          color: activeBlue,
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 44 * scale,
+                                        height: 44 * scale,
+                                        decoration: const BoxDecoration(
+                                          color: Color(0xFFE0F2FE),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          Icons.add_shopping_cart_rounded,
+                                          size: 22 * scale,
+                                          color: activeBlue,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: 8 * scale),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildStoreZSection() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF063D79), Color(0xFF0877D1)],
+        ),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  'Z',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF07529A),
+                    fontSize: 25,
+                    fontWeight: FontWeight.w900,
+                    height: 1.7,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Store Z',
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        height: 1.05,
+                      ),
+                    ),
+                    Text(
+                      'CAMBODIAN STREETWEAR FOR GEN Z',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                        height: 1.2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Text(
+                  'Shop Drop',
+                  style: TextStyle(
+                    color: Color(0xFF07529A),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
           SizedBox(
-            height: 155,
+            height: 210,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: _storeZDrops.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final drop = _storeZDrops[index];
                 return Container(
-                  width: 132,
+                  width: 160,
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: Colors.white24),
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -864,20 +1036,25 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [Colors.black12, Colors.black87],
+                            colors: [
+                              Colors.transparent,
+                              Colors.black12,
+                              Colors.black87,
+                            ],
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(11),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            const Spacer(),
                             Text(
                               drop.title,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -886,20 +1063,7 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
                               maxLines: 2,
                               style: const TextStyle(
                                 color: Colors.white70,
-                                fontSize: 9.5,
-                              ),
-                            ),
-                            const Spacer(),
-                            const Align(
-                              alignment: Alignment.bottomRight,
-                              child: CircleAvatar(
-                                radius: 12,
-                                backgroundColor: Colors.white24,
-                                child: Icon(
-                                  Icons.chevron_right,
-                                  color: Colors.white,
-                                  size: 16,
-                                ),
+                                fontSize: 11,
                               ),
                             ),
                           ],
@@ -917,10 +1081,24 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
   }
 
   Widget _buildExploreSection() {
+    final visibleProducts = _selectedExploreFilter == 0
+        ? _exploreProducts
+        : _exploreProducts
+              .where(
+                (product) =>
+                    product.category ==
+                    [
+                      'all',
+                      'lifestyle',
+                      'tech',
+                      'fashion',
+                    ][_selectedExploreFilter],
+              )
+              .toList();
     final leftItems = <_ExploreProductItem>[];
     final rightItems = <_ExploreProductItem>[];
-    for (int i = 0; i < _exploreProducts.length; i++) {
-      (i.isEven ? leftItems : rightItems).add(_exploreProducts[i]);
+    for (int i = 0; i < visibleProducts.length; i++) {
+      (i.isEven ? leftItems : rightItems).add(visibleProducts[i]);
     }
 
     return Padding(
@@ -933,8 +1111,12 @@ class _TinhTabScreenState extends State<TinhTabScreen> {
             child: Row(
               children: [
                 const Text(
-                  '\u2728 Explore',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  'Explore',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF005BAF),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 ...List.generate(_exploreFilters.length, (index) {
@@ -1169,6 +1351,7 @@ class _ExploreProductItem {
   final double height;
   final List<Color> colors;
   final IconData icon;
+  final String category;
   bool isFav = false;
 
   _ExploreProductItem({
@@ -1180,5 +1363,6 @@ class _ExploreProductItem {
     required this.height,
     required this.colors,
     required this.icon,
+    required this.category,
   });
 }
